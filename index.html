@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Infinitiv – Partizip II</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#87CEEB;
+text-align:center;
+padding:20px;
+}
+
+h1{
+color:#003366;
+}
+
+/* WORD OPTIONS */
+
+.words{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+margin-bottom:30px;
+}
+
+.word{
+background:white;
+padding:10px 14px;
+border-radius:8px;
+cursor:grab;
+box-shadow:0 4px 6px rgba(0,0,0,0.3);
+transition:0.2s;
+}
+
+.word:hover{
+transform:scale(1.05);
+}
+
+/* GRID */
+
+.exercise{
+display:grid;
+grid-template-columns:repeat(2, 1fr);
+gap:10px 40px;
+max-width:700px;
+margin:auto;
+}
+
+.row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.infinitiv{
+font-weight:bold;
+background:white;
+padding:10px;
+border-radius:8px;
+width:160px;
+box-shadow:0 3px 6px rgba(0,0,0,0.3);
+}
+
+.dropzone{
+width:180px;
+min-height:38px;
+background:#f0f8ff;
+border:2px dashed #555;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* RESULT */
+
+.correct{
+background:#7CFC00 !important;
+}
+
+.wrong{
+background:#ff6b6b !important;
+}
+
+.solution{
+font-size:12px;
+margin-left:6px;
+color:#003366;
+}
+
+/* BUTTONS */
+
+button{
+margin:20px;
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+color:white;
+transition:0.2s;
+box-shadow:0 5px #444;
+}
+
+button:active{
+transform:translateY(4px);
+box-shadow:0 1px #444;
+}
+
+.check{
+background:#28a745;
+}
+
+.retry{
+background:#007bff;
+}
+
+button:hover{
+filter:brightness(110%);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Infinitiv – Partizip II</h1>
+<p>Ziehe das richtige Partizip II.</p>
+
+<!-- OPTIONS -->
+
+<div class="words">
+
+<div class="word" draggable="true">ist gegangen</div>
+<div class="word" draggable="true">gesehen</div>
+<div class="word" draggable="true">gegessen</div>
+<div class="word" draggable="true">geschrieben</div>
+<div class="word" draggable="true">gefunden</div>
+<div class="word" draggable="true">ist gekommen</div>
+<div class="word" draggable="true">getrunken</div>
+<div class="word" draggable="true">gelesen</div>
+<div class="word" draggable="true">ist gefahren</div>
+<div class="word" draggable="true">genommen</div>
+
+</div>
+
+<!-- EXERCISE -->
+
+<div class="exercise">
+
+<div class="row">
+<div class="infinitiv">gehen</div>
+<div class="dropzone" data-answer="gegangen"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">sehen</div>
+<div class="dropzone" data-answer="gesehen"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">essen</div>
+<div class="dropzone" data-answer="gegessen"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">schreiben</div>
+<div class="dropzone" data-answer="geschrieben"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">finden</div>
+<div class="dropzone" data-answer="gefunden"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">kommen</div>
+<div class="dropzone" data-answer="gekommen"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">trinken</div>
+<div class="dropzone" data-answer="getrunken"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">lesen</div>
+<div class="dropzone" data-answer="gelesen"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">fahren</div>
+<div class="dropzone" data-answer="gefahren"></div>
+</div>
+
+<div class="row">
+<div class="infinitiv">nehmen</div>
+<div class="dropzone" data-answer="genommen"></div>
+</div>
+
+</div>
+
+<br>
+
+<button class="check" onclick="checkAnswers()">Antworten überprüfen</button>
+<button class="retry" onclick="retry()">Erneut versuchen</button>
+
+<script>
+
+let dragged;
+
+document.querySelectorAll(".word").forEach(el=>{
+el.addEventListener("dragstart",e=>{
+dragged=e.target;
+});
+});
+
+document.querySelectorAll(".dropzone").forEach(zone=>{
+
+zone.addEventListener("dragover",e=>{
+e.preventDefault();
+});
+
+zone.addEventListener("drop",e=>{
+e.preventDefault();
+
+if(zone.children.length===0){
+zone.appendChild(dragged);
+}
+
+});
+
+});
+
+function checkAnswers(){
+
+document.querySelectorAll(".dropzone").forEach(zone=>{
+
+let word=zone.textContent.trim();
+let answer=zone.dataset.answer;
+
+zone.classList.remove("correct","wrong");
+
+let cleanWord = word.replace("ist ","");
+
+if(cleanWord===answer){
+zone.classList.add("correct");
+}
+else{
+zone.classList.add("wrong");
+zone.innerHTML=word+" <span class='solution'>✔ "+answer+"</span>";
+}
+
+});
+
+}
+
+function retry(){
+location.reload();
+}
+
+</script>
+
+</body>
+</html>
